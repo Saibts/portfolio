@@ -7,7 +7,18 @@
 <link rel="icon" type="image/jpg" href="favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Caveat:wght@500;600;700&family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('portfolio_theme');
+      var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (_) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
 <style>
 /* ============================================================
    ANODIZED WORKSHOP — RESUME STYLESHEET
@@ -578,6 +589,557 @@ h1.name {
 h2.section-title::after {
   background: #3B82F6 !important;
 }
+
+/* ============================================================
+   PAPER STUDIO (LIGHT DEFAULT) & DRAFTING SLATE (DARK) — RESUME
+   Matches index.html palette, dot-grid, and custom reticle cursor.
+   ============================================================ */
+:root,
+:root[data-theme="light"] {
+  --void:         #F7F6F2 !important;
+  --panel:        #FFFFFF !important;
+  --panel-2:      #EFECE4 !important;
+  --well:         #F1EFEA !important;
+  --line:         #E2DFD7 !important;
+  --line-strong:  #C7C2B7 !important;
+  --paper:        #18181B !important;
+  --muted:        #4B4B52 !important;
+  --muted-2:      #6A6A73 !important;
+  --signal:       #1D4ED8 !important;
+  --signal-hover: #1E40AF !important;
+  --volt:         #0F766E !important;
+  --grid-dot:     rgba(24, 24, 27, 0.11) !important;
+  --page-shadow:  0 1px 3px rgba(24, 24, 27, 0.05), 0 12px 32px rgba(24, 24, 27, 0.07) !important;
+  --font-display: 'Space Grotesk', sans-serif !important;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --void:         #0F1115 !important;
+  --panel:        #161920 !important;
+  --panel-2:      #1E222B !important;
+  --well:         #0B0D11 !important;
+  --line:         #272B35 !important;
+  --line-strong:  #3B4150 !important;
+  --paper:        #F3F1EC !important;
+  --muted:        #B4B8C2 !important;
+  --muted-2:      #808694 !important;
+  --signal:       #60A5FA !important;
+  --signal-hover: #3B82F6 !important;
+  --volt:         #2DD4BF !important;
+  --grid-dot:     rgba(243, 241, 236, 0.075) !important;
+  --page-shadow:  0 14px 38px rgba(0, 0, 0, 0.44) !important;
+  --font-display: 'Space Grotesk', sans-serif !important;
+  color-scheme: dark;
+}
+
+body,
+:root[data-theme="light"] body,
+:root:not([data-theme="light"]) body {
+  background-color: var(--void) !important;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px) !important;
+  background-size: 26px 26px !important;
+  background-attachment: fixed !important;
+  color: var(--paper) !important;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.page {
+  background: var(--panel) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-top: 3px solid var(--signal) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--page-shadow) !important;
+  backdrop-filter: none !important;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+header {
+  position: relative;
+  border-bottom: 1px solid var(--line-strong) !important;
+}
+
+h1.name {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: var(--paper) !important;
+  color: var(--paper) !important;
+}
+
+h2.section-title {
+  color: var(--paper) !important;
+  border-bottom-color: var(--line-strong) !important;
+}
+h2.section-title::after {
+  background: var(--signal) !important;
+  height: 2px !important;
+  width: 56px !important;
+}
+
+.item-block {
+  border-left: 2px solid var(--signal) !important;
+}
+
+.entry-title, .skill-value {
+  color: var(--paper) !important;
+}
+.entry-date, .academic-table .score-highlight {
+  color: var(--volt) !important;
+}
+.entry-sub, .project-meta, .ornament {
+  color: var(--muted-2) !important;
+}
+.summary-text, ul.bullets li, ul.simple-list li, .leader-bullet, .contact-line, .contact-line a, .lang-row {
+  color: var(--muted) !important;
+}
+.contact-line a:hover {
+  color: var(--signal) !important;
+  border-bottom-color: var(--signal) !important;
+}
+.contact-sep, .lang-sep, ul.bullets li::before, ul.simple-list li::before, .skill-label {
+  color: var(--signal) !important;
+}
+
+.academic-table-wrapper {
+  background: var(--well) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 6px !important;
+}
+.academic-table th {
+  background: var(--panel-2) !important;
+  color: var(--paper) !important;
+  border-bottom-color: var(--line-strong) !important;
+}
+.academic-table td {
+  color: var(--muted) !important;
+  border-bottom-color: var(--line) !important;
+}
+
+.skill-row {
+  background: var(--well) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 6px !important;
+}
+
+/* Standalone theme toggle (hidden inside iframe and when printing) */
+.resume-theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--well);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.34rem 0.72rem;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+.resume-theme-toggle:hover,
+.resume-theme-toggle:focus-visible {
+  border-color: var(--signal);
+  color: var(--signal);
+  background: var(--panel-2);
+}
+.resume-theme-toggle svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.is-embedded .resume-theme-toggle {
+  display: none !important;
+}
+:root[data-theme="light"] .resume-theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .resume-theme-toggle .icon-moon { display: inline-block; }
+:root[data-theme="dark"] .resume-theme-toggle .icon-sun { display: inline-block; }
+:root[data-theme="dark"] .resume-theme-toggle .icon-moon { display: none; }
+
+@media (max-width: 640px) {
+  .resume-theme-toggle {
+    position: static;
+    margin-bottom: 12px;
+  }
+}
+
+/* Custom engineering cursor matching main portfolio */
+@media (pointer: fine) {
+  html[data-theme="light"],
+  html[data-theme="light"] body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 4l14 8.8-6.2 1.4-2.9 6L5 4z' fill='%2318181B' stroke='%23F7F6F2' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='5' cy='4' r='2.4' fill='%231D4ED8' stroke='%23FFFFFF' stroke-width='0.8'/%3E%3C/svg%3E") 5 4, auto !important;
+  }
+  :root[data-theme="light"] a,
+  :root[data-theme="light"] button {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg stroke='%231D4ED8' stroke-width='1.6'%3E%3Ccircle cx='15' cy='15' r='8' fill='none' opacity='0.95'/%3E%3Cline x1='15' y1='2' x2='15' y2='7'/%3E%3Cline x1='15' y1='23' x2='15' y2='28'/%3E%3Cline x1='2' y1='15' x2='7' y2='15'/%3E%3Cline x1='23' y1='15' x2='28' y2='15'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='2.5' fill='%230F766E' stroke='%23F7F6F2' stroke-width='0.9'/%3E%3C/svg%3E") 15 15, pointer !important;
+  }
+
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 4l14 8.8-6.2 1.4-2.9 6L5 4z' fill='%23F3F1EC' stroke='%230F1115' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='5' cy='4' r='2.4' fill='%2360A5FA' stroke='%230F1115' stroke-width='0.8'/%3E%3C/svg%3E") 5 4, auto !important;
+  }
+  :root[data-theme="dark"] a,
+  :root[data-theme="dark"] button {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg stroke='%2360A5FA' stroke-width='1.6'%3E%3Ccircle cx='15' cy='15' r='8' fill='none' opacity='0.95'/%3E%3Cline x1='15' y1='2' x2='15' y2='7'/%3E%3Cline x1='15' y1='23' x2='15' y2='28'/%3E%3Cline x1='2' y1='15' x2='7' y2='15'/%3E%3Cline x1='23' y1='15' x2='28' y2='15'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='2.5' fill='%232DD4BF' stroke='%230F1115' stroke-width='0.9'/%3E%3C/svg%3E") 15 15, pointer !important;
+  }
+}
+
+@media print {
+  .resume-theme-toggle { display: none !important; }
+  body,
+  :root[data-theme="light"] body,
+  :root:not([data-theme="light"]) body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #111111 !important;
+    padding: 0 !important;
+  }
+  .page {
+    border: none !important;
+    border-top: 3px solid #1D4ED8 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    padding: 20px 26px !important;
+  }
+  h1.name, h2.section-title, .entry-title, .skill-value {
+    color: #111111 !important;
+    -webkit-text-fill-color: #111111 !important;
+  }
+  h2.section-title::after { background: #1D4ED8 !important; }
+  .entry-date, .academic-table .score-highlight { color: #0F766E !important; }
+  .contact-sep, .lang-sep, ul.bullets li::before, ul.simple-list li::before, .skill-label { color: #1D4ED8 !important; }
+  .summary-text, ul.bullets li, ul.simple-list li, .leader-bullet, .contact-line, .contact-line a, .academic-table td { color: #333333 !important; }
+  .academic-table-wrapper, .skill-row { background: #F7F6F2 !important; border-color: #CCCCCC !important; }
+}
+
+/* ============================================================
+   THE ENGINEER'S DESK — RESUME SHEET (MATCHES INDEX.HTML)
+   Pinned archival sheet on a warm drafting graph-paper desk.
+   ============================================================ */
+:root,
+:root[data-theme="light"] {
+  --void:          #F4F0E6 !important;
+  --panel:         #FFFDF8 !important;
+  --panel-2:       #FBF8F1 !important;
+  --well:          #EFEADE !important;
+  --line:          #DFD9C9 !important;
+  --line-strong:   #C4BCA7 !important;
+  --paper:         #1E1C18 !important;
+  --muted:         #524E45 !important;
+  --muted-2:       #726D62 !important;
+  --signal:        #2563EB !important;
+  --volt:          #1F8A68 !important;
+  --desk-coral:    #E45D44;
+  --desk-lav:      #6D5BD0;
+  --tape-bg:       rgba(235, 224, 192, 0.72);
+  --tape-border:   rgba(168, 152, 114, 0.36);
+  --graph-line:    rgba(30, 28, 24, 0.055);
+  --grid-dot:      rgba(30, 28, 24, 0.11) !important;
+  --page-shadow:   0 3px 0 rgba(30, 28, 24, 0.06), 0 18px 40px rgba(30, 28, 24, 0.10) !important;
+  --font-hand:     'Caveat', cursive;
+}
+
+:root[data-theme="dark"] {
+  --void:          #141518 !important;
+  --panel:         #1D1F24 !important;
+  --panel-2:       #252830 !important;
+  --well:          #101114 !important;
+  --line:          #30343E !important;
+  --line-strong:   #454A57 !important;
+  --paper:         #F4F0E6 !important;
+  --muted:         #B8B3A7 !important;
+  --muted-2:       #878277 !important;
+  --signal:        #60A5FA !important;
+  --volt:          #4CC9A0 !important;
+  --desk-coral:    #F4836E;
+  --desk-lav:      #A594F9;
+  --tape-bg:       rgba(218, 205, 170, 0.22);
+  --tape-border:   rgba(218, 205, 170, 0.30);
+  --graph-line:    rgba(244, 240, 230, 0.045);
+  --grid-dot:      rgba(244, 240, 230, 0.08) !important;
+  --page-shadow:   0 3px 0 rgba(0, 0, 0, 0.38), 0 20px 44px rgba(0, 0, 0, 0.44) !important;
+  --font-hand:     'Caveat', cursive;
+}
+
+body,
+:root[data-theme="light"] body,
+:root:not([data-theme="light"]) body {
+  background-color: var(--void) !important;
+  background-image:
+    linear-gradient(var(--graph-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--graph-line) 1px, transparent 1px),
+    radial-gradient(var(--grid-dot) 1px, transparent 1px) !important;
+  background-size: 32px 32px, 32px 32px, 32px 32px !important;
+  background-attachment: fixed !important;
+}
+
+.page {
+  position: relative !important;
+  border: 1px solid var(--line-strong) !important;
+  border-top: 3px solid var(--desk-coral) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--page-shadow) !important;
+  overflow: visible !important;
+  margin-top: 12px !important;
+}
+/* Translucent masking tape strip holding the resume sheet */
+.page::before {
+  content: '' !important;
+  display: block !important;
+  position: absolute !important;
+  top: -12px !important;
+  left: 50% !important;
+  width: 112px !important;
+  height: 22px !important;
+  transform: translateX(-50%) rotate(-1.5deg) !important;
+  background: var(--tape-bg) !important;
+  border: 1px solid var(--tape-border) !important;
+  box-shadow: 0 2px 6px rgba(30, 28, 24, 0.10) !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+}
+
+h2.section-title::after {
+  background: var(--desk-coral) !important;
+  border-radius: 999px !important;
+  height: 3px !important;
+}
+.item-block {
+  border-left: 3px solid var(--signal) !important;
+}
+section:nth-of-type(even) .item-block {
+  border-left-color: var(--volt) !important;
+}
+section:nth-of-type(3n) .item-block {
+  border-left-color: var(--desk-lav) !important;
+}
+.ornament {
+  font-family: var(--font-hand) !important;
+  font-size: 1.35rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  color: var(--desk-coral) !important;
+  border-top: 1px dashed var(--line-strong) !important;
+}
+
+/* Match desk cursor from main portfolio */
+@media (pointer: fine) {
+  html[data-theme="light"],
+  html[data-theme="light"] body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 4l14 8.8-6.2 1.4-2.9 6L5 4z' fill='%231E1C18' stroke='%23FFFDF8' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='5' cy='4' r='2.5' fill='%23E45D44' stroke='%23FFFDF8' stroke-width='0.8'/%3E%3C/svg%3E") 5 4, auto !important;
+  }
+  html[data-theme="light"] a,
+  html[data-theme="light"] button {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg stroke='%232563EB' stroke-width='1.6'%3E%3Ccircle cx='15' cy='15' r='8' fill='none' opacity='0.95'/%3E%3Cline x1='15' y1='2' x2='15' y2='7'/%3E%3Cline x1='15' y1='23' x2='15' y2='28'/%3E%3Cline x1='2' y1='15' x2='7' y2='15'/%3E%3Cline x1='23' y1='15' x2='28' y2='15'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='2.5' fill='%23E45D44' stroke='%23FFFDF8' stroke-width='0.9'/%3E%3C/svg%3E") 15 15, pointer !important;
+  }
+  html[data-theme="dark"],
+  html[data-theme="dark"] body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M5 4l14 8.8-6.2 1.4-2.9 6L5 4z' fill='%23F4F0E6' stroke='%23141518' stroke-width='1.5' stroke-linejoin='round'/%3E%3Ccircle cx='5' cy='4' r='2.5' fill='%23F4836E' stroke='%23141518' stroke-width='0.8'/%3E%3C/svg%3E") 5 4, auto !important;
+  }
+  html[data-theme="dark"] a,
+  html[data-theme="dark"] button {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cg stroke='%2360A5FA' stroke-width='1.6'%3E%3Ccircle cx='15' cy='15' r='8' fill='none' opacity='0.95'/%3E%3Cline x1='15' y1='2' x2='15' y2='7'/%3E%3Cline x1='15' y1='23' x2='15' y2='28'/%3E%3Cline x1='2' y1='15' x2='7' y2='15'/%3E%3Cline x1='23' y1='15' x2='28' y2='15'/%3E%3C/g%3E%3Ccircle cx='15' cy='15' r='2.5' fill='%23F4836E' stroke='%23141518' stroke-width='0.9'/%3E%3C/svg%3E") 15 15, pointer !important;
+  }
+}
+
+@media print {
+  .page::before { display: none !important; }
+  .page { margin-top: 0 !important; border-top-color: #2563EB !important; }
+  .ornament { color: #555555 !important; font-family: var(--font-mono) !important; font-size: 0.7rem !important; }
+}
+
+/* Chunky pinned desk sheet upgrade (matches interactive Desk Hero) */
+:root,
+:root[data-theme="light"] {
+  --ink-border: #1E1C18;
+  --ink-shadow: #1E1C18;
+  --desk-butter: #FEF08A;
+}
+:root[data-theme="dark"] {
+  --ink-border: #4A4F5C;
+  --ink-shadow: #090A0C;
+  --desk-butter: #4A3A12;
+}
+.page {
+  border: 2px solid var(--ink-border) !important;
+  border-top: 2px solid var(--ink-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 7px 7px 0 var(--ink-shadow) !important;
+  overflow: visible !important;
+}
+.page::after {
+  content: 'RESUME · 2026';
+  position: absolute;
+  top: -13px;
+  left: 26px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: var(--desk-butter);
+  color: var(--paper);
+  border: 1.5px solid var(--ink-border);
+  border-radius: 4px;
+  padding: 2px 9px;
+  transform: rotate(-2deg);
+  box-shadow: 2px 2px 0 var(--ink-shadow);
+  pointer-events: none;
+}
+.resume-theme-toggle {
+  border: 1.5px solid var(--ink-border) !important;
+  box-shadow: 2px 2px 0 var(--ink-shadow) !important;
+}
+.academic-table-wrapper,
+.skill-row {
+  border: 1.5px solid var(--ink-border) !important;
+  box-shadow: 3px 3px 0 rgba(30, 28, 24, 0.12) !important;
+}
+@media print {
+  .page::after { display: none !important; }
+  .page { box-shadow: none !important; border: none !important; border-top: 3px solid #2563EB !important; border-radius: 0 !important; }
+  .academic-table-wrapper, .skill-row { box-shadow: none !important; border-color: #CCCCCC !important; }
+}
+
+/* Signature Bio-Robotics Dossier typography matching index.html */
+h1.name {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  font-size: 2.5rem !important;
+}
+.entry-title {
+  font-family: 'Fraunces', Georgia, serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+}
+.page::after {
+  content: 'DOSSIER · MIT ’28' !important;
+  font-family: 'Space Mono', monospace !important;
+  background: #EFE0A6 !important;
+  color: #1B1917 !important;
+}
+:root[data-theme="dark"] .page::after {
+  background: #5A4F26 !important;
+  color: #F2EEE6 !important;
+}
+
+/* ============================================================
+   MOBILE & TABLET PERFECTION PASS — RESUME.HTML
+   ============================================================ */
+html, body {
+  overflow-x: clip !important;
+  -webkit-text-size-adjust: 100%;
+}
+@media (max-width: 680px) {
+  body {
+    padding: 20px 10px calc(40px + env(safe-area-inset-bottom)) !important;
+  }
+  .page {
+    padding: 26px 16px 24px !important;
+    margin-top: 10px !important;
+    border-radius: 10px !important;
+    box-shadow: 4px 4px 0 var(--ink-shadow) !important;
+  }
+  .page::before {
+    width: 82px !important;
+    height: 17px !important;
+    top: -9px !important;
+  }
+  .page::after {
+    font-size: 0.56rem !important;
+    top: -11px !important;
+    left: 14px !important;
+    padding: 2px 7px !important;
+  }
+  header {
+    padding-bottom: 16px !important;
+    margin-bottom: 22px !important;
+  }
+  .resume-theme-toggle {
+    position: static !important;
+    margin-bottom: 12px !important;
+    font-size: 0.64rem !important;
+    padding: 0.34rem 0.72rem !important;
+  }
+  h1.name {
+    font-size: clamp(1.85rem, 8vw, 2.25rem) !important;
+    line-height: 1.08 !important;
+  }
+  .contact-line {
+    font-size: 0.7rem !important;
+    line-height: 1.85 !important;
+    word-break: break-word !important;
+  }
+  .contact-sep {
+    margin: 0 5px !important;
+  }
+  h2.section-title {
+    font-size: 0.78rem !important;
+    margin-bottom: 12px !important;
+  }
+  .summary-text,
+  ul.bullets li,
+  ul.simple-list li,
+  .leader-bullet {
+    font-size: 0.89rem !important;
+    line-height: 1.62 !important;
+  }
+  .entry-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+  }
+  .entry-title {
+    font-size: 0.98rem !important;
+    line-height: 1.28 !important;
+  }
+  .entry-date {
+    font-size: 0.68rem !important;
+  }
+  .academic-table-wrapper {
+    -webkit-overflow-scrolling: touch;
+  }
+  .academic-table th,
+  .academic-table td {
+    padding: 7px 9px !important;
+    font-size: 0.7rem !important;
+  }
+  .skill-row {
+    padding: 9px 10px !important;
+    gap: 3px 8px !important;
+    font-size: 0.86rem !important;
+  }
+  .skill-label {
+    min-width: 100% !important;
+    font-size: 0.7rem !important;
+  }
+  .skill-value {
+    min-width: 100% !important;
+    font-size: 0.85rem !important;
+    line-height: 1.5 !important;
+  }
+  .lang-row {
+    font-size: 0.73rem !important;
+    gap: 5px 8px !important;
+  }
+  .ornament {
+    font-size: 1.15rem !important;
+    line-height: 1.35 !important;
+  }
+}
+@media (max-width: 380px) {
+  .page { padding: 22px 13px 20px !important; }
+  h1.name { font-size: 1.72rem !important; }
+  .contact-line { font-size: 0.65rem !important; }
+}
 </style>
 </head>
 <body>
@@ -585,6 +1147,11 @@ h2.section-title::after {
 <div class="page">
 
   <header>
+    <button type="button" class="resume-theme-toggle" id="resumeThemeBtn" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <span id="resumeThemeLabel">Dark</span>
+    </button>
     <h1 class="name">Sailakshmi B T</h1>
     <div class="contact-line">
       <span>+91 91641 32885</span><span class="contact-sep">|</span>
@@ -694,17 +1261,6 @@ h2.section-title::after {
 
     <div class="item-block">
       <div class="entry-row">
-        <span class="entry-title">Comparative FEA Study of Bio-Inspired Lattice Structures for Lightweight Robot Arm Links</span>
-        <span class="entry-date">Research Study · Ongoing</span>
-      </div>
-      <div class="project-meta">SolidWorks Simulation, FEA, 6061-T6, CAD</div>
-      <ul class="bullets">
-        <li>Evaluated four 200 × 40 × 40 mm designs (solid baseline, honeycomb, gyroid, trabecular) in SolidWorks Simulation under 100 N load, achieving ~55% mass reduction for lattice variants while comparing stress, deflection, and strength-to-weight. Aiming at a student conference paper.</li>
-      </ul>
-    </div>
-
-    <div class="item-block">
-      <div class="entry-row">
         <span class="entry-title">Single-Axis Gimbal Stabilization System</span>
       </div>
       <div class="project-meta">Arduino Nano, MPU-6050, SG90 Servo</div>
@@ -761,7 +1317,7 @@ h2.section-title::after {
       </div>
       <div class="skill-row">
         <span class="skill-label">Embedded Systems:</span>
-        <span class="skill-value">Arduino Uno R3, Arduino Nano, Sensor Interfacing, ESP32, 8051 (AT89S52), I2C/SPI</span>
+        <span class="skill-value">Arduino Uno R3, Arduino Nano, Sensor Interfacing, ESP32, 8051 (AT89S52)</span>
       </div>
       <div class="skill-row">
         <span class="skill-label">Languages:</span>
@@ -824,5 +1380,52 @@ h2.section-title::after {
 
 </div>
 
+<script>
+(function () {
+  if (window.self !== window.top) {
+    document.documentElement.classList.add('is-embedded');
+  }
+  const btn = document.getElementById('resumeThemeBtn');
+  const label = document.getElementById('resumeThemeLabel');
+
+  function applyTheme(theme) {
+    const normalized = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', normalized);
+    const isDark = normalized === 'dark';
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    if (label) label.textContent = isDark ? 'Light' : 'Dark';
+    try { localStorage.setItem('portfolio_theme', normalized); } catch (_) {}
+  }
+
+  let initial = 'light';
+  try {
+    const saved = localStorage.getItem('portfolio_theme');
+    if (saved === 'dark' || saved === 'light') initial = saved;
+  } catch (_) {}
+  applyTheme(initial);
+
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'set-theme') {
+      applyTheme(event.data.theme);
+    }
+  });
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'portfolio_theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
+      applyTheme(e.newValue);
+    }
+  });
+})();
+</script>
 </body>
 </html>
